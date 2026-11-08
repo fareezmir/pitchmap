@@ -1,0 +1,13 @@
+# dataset (re-download: https://nhoma.github.io/data/soccer_data.tar.gz)
+data/*
+!data/.gitkeep
+
+# course files (large, not ours to publish)
+course_material/
+
+# python
+.venv/
+__pycache__/
+
+# model weights (ultralytics downloads them on first use)
+*.pt
