@@ -11,3 +11,10 @@ __pycache__/
 
 # model weights (ultralytics downloads them on first use)
 *.pt
+
+# generated outputs
+*.npy
+*.png
+
+# os
+.DS_Store
