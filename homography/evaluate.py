@@ -112,13 +112,14 @@ def frames(split):
     return sorted(stems, key=lambda s: int(os.path.basename(s)))
 
 #Run for all H on every frame of and print results 
-def evaluate(method, split="train_val"):
-    parts, wholes = [], []
+def evaluate(method, split="train_val", save_as=None):
+    parts, wholes, names = [], [], []
     for stem in frames(split):
+        names.append(int(os.path.basename(stem)))  #frame number ie. 35
         img = cv2.imread(stem + ".jpg")
         H_true = load_H(stem)
         H_pred = method(img, stem)
-        if H_pred is None:                                        # the method gave up on this frame
+        if H_pred is None:  #failed on this frame 
             parts.append(0.0)
             wholes.append(0.0)
             continue
@@ -129,6 +130,11 @@ def evaluate(method, split="train_val"):
     print(f"{split}: {len(parts)} frames")
     print(f"  IoU part : mean {parts.mean():.3f}  median {np.median(parts):.3f}")
     print(f"  IoU whole: mean {wholes.mean():.3f}  median {np.median(wholes):.3f}")
+    if save_as:     #Save every frame's scores so figures.py can plot them without scoring again
+        os.makedirs(os.path.dirname(save_as), exist_ok=True)
+        table = np.c_[names, parts, wholes]
+        np.savetxt(save_as, table, fmt=["%d", "%.4f", "%.4f"], delimiter=",", header="frame,iou_part,iou_whole", comments="")
+        print(f"  saved {save_as}")
     return parts, wholes
 
 if __name__ == "__main__":
@@ -138,3 +144,6 @@ if __name__ == "__main__":
     # Check 2: an H that is 1 metre off along the length must give less than 1.0
     shift = np.array([[1, 0, 1], [0, 1, 0], [0, 0, 1]], float)
     evaluate(lambda img, stem: shift @ load_H(stem))
+
+    # Score estimate_H on every training frame and save each frame's scores.
+    #evaluate(lambda img, stem: estimate_H(img), "train_val", save_as="results/train_val_scores.csv")
