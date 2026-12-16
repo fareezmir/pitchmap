@@ -1,13 +1,6 @@
 import numpy as np
-from run_all import process, TEST, ROOT, apply_H
-
-# folder with the estimated H for each test frame
-EST = ROOT / "homography" / "estimated_H"
-
-def load_estimated_H(i):
-    # loads the estimated H for frame i, or None if no H was found for it
-    path = EST / f"{i}.npy"
-    return np.load(path) if path.exists() else None
+from run_all import process, TEST, apply_H
+from analysis import load_estimated_H
 
 errors = []
 frame_errors = []
