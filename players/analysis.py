@@ -139,4 +139,4 @@ if __name__ == "__main__":
         side_gt = "onside" if gap_gt[c] >= 0 else "offside"
         side_est = "onside" if gap_est[c] >= 0 else "offside"
         print(f"frame {i}: line moved {abs(line_est - line_gt):.2f} m | closest attacker with correct H: {abs(gap_gt[c]):.2f} m {side_gt} | "
-              f"same attacker with estimated H: {abs(gap_est[c]):.2f} m {side_est} | flipped {(off_gt != off_est).sum()}")
+            f"same attacker with estimated H: {abs(gap_est[c]):.2f} m {side_est} | flipped {(off_gt != off_est).sum()} | offside {off_gt.sum()}")
