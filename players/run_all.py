@@ -16,7 +16,6 @@ TEST = ROOT / "data" / "raw" / "test"
 OUT = ROOT / "players" / "out_all"
 OUT.mkdir(exist_ok=True)
 
-
 # finds the players in a frame, places them on the pitch and groups them by shirt colour
 def process(stem):
     img = cv2.imread(str(stem) + ".jpg")
@@ -56,7 +55,6 @@ def process(stem):
 
     return img, boxes, pos, labels, centres, teams
 
-
 # draws each player on the minimap in their group's shirt colour
 def draw(pos, labels, centres, teams):
     mm, to_px = minimap()
@@ -68,7 +66,6 @@ def draw(pos, labels, centres, teams):
         cv2.circle(mm, (int(x), int(y)), 8, (0, 0, 0), 2)
 
     return mm
-
 
 if __name__ == "__main__":
     # run every test frame and save it next to its minimap

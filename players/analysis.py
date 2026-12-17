@@ -17,7 +17,7 @@ def find_offside_line(pos, groups, teams, goal_on_left, defending_team):
     in_box_depth = pos[:, 0] < 16.5 if goal_on_left else pos[:, 0] > L - 16.5
     candidates = others & in_box_width & in_box_depth
 
-    # only the one closest to the goal line counts as the keeper, so a ref in the box isn't added as a defender
+    # only the one closest to the goal line counts as the keeper, so a ref in the box isnt added as a defender
     keeper_in_others = np.zeros(len(pos), dtype=bool)
     if candidates.any():
         dist_to_goal = pos[:, 0] if goal_on_left else L - pos[:, 0]
@@ -53,7 +53,7 @@ def find_offside_players(pos, groups, teams, goal_on_left, defending_team, line_
     return is_attacker & past_line
 
 # defending team in each frame, labelled by hand from the match footage
-# 58 has no estimated H so it's not here
+# 58 has no estimated H so its not here
 DEFENDING = {
     6: "yellow", 15: "yellow", 59: "dark blue", 65: "yellow", 108: "red",
     112: "red", 116: "white", 117: "white", 121: "red", 127: "black",
