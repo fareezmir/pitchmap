@@ -89,7 +89,7 @@ def iou_part(H_pred, H_true, img_w, img_h):
 #Pitch corners -> image with H_pred^-1 -> back to the pitch with H_true: M = H_true H_pred^-1, if both equal M = I and all corners land correct
 def iou_whole(H_pred, H_true):
     M = H_true @ np.linalg.inv(H_pred)
-    p = np.c_[PITCH, np.ones(4)] @ M.T          #x' = M x for each corner (x, y, 1)
+    p = np.c_[PITCH, np.ones(4)] @ M.T     #x' = M x for each corner (x, y, 1)
 
     #Mixed signs in the 3rd number (ie. 3, 4, -4 and 5,4, 2) = a corner went behind the camera, so H is broken
     if not (np.all(p[:, 2] > 0) or np.all(p[:, 2] < 0)):
@@ -138,12 +138,9 @@ def evaluate(method, split="train_val", save_as=None):
     return parts, wholes
 
 if __name__ == "__main__":
-    #Check 1: the correct H against itself -> give exactly 1.0 IOU
+    #Check 1: the correct H against itself must give exactly 1.0 IoU
     evaluate(lambda img, stem: load_H(stem))
 
-    # Check 2: an H that is 1 metre off along the length must give less than 1.0
+    #Check 2: an H that is 1 metre off along the length must give less than 1.0
     shift = np.array([[1, 0, 1], [0, 1, 0], [0, 0, 1]], float)
     evaluate(lambda img, stem: shift @ load_H(stem))
-
-    # Score estimate_H on every training frame and save each frame's scores.
-    #evaluate(lambda img, stem: estimate_H(img), "train_val", save_as="results/train_val_scores.csv")
