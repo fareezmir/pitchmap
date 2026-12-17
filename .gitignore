@@ -18,5 +18,8 @@ __pycache__/
 
 # os
 .DS_Store
+
+# batch detection outputs
+players/out_all/
 results/
 homography/figures.py
