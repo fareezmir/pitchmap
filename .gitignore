@@ -1,6 +1,7 @@
 # dataset (re-download: https://nhoma.github.io/data/soccer_data.tar.gz)
 data/*
 !data/.gitkeep
+!data/labels/
 
 # course files (large, not ours to publish)
 course_material/
